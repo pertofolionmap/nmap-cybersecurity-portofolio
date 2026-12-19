@@ -200,4 +200,4 @@ expected; the result can be pasted into Notepad or documentation
 with `Ctrl+V`.
 
 ### 📸 Screenshot — Phase 6 (Commands 3–6)
-![Phase 6 Commands 3-6]
+![Phase 6 Commands 3-6]https://github.com/pertofolionmap/nmap-cybersecurity-portofolio/blob/main/phases-lab/Cuplikan%20layar%202026-12-19%20202815.png?raw=true
