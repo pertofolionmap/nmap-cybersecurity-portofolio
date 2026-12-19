@@ -158,4 +158,5 @@ guidelines and keeps the scan safe for both my own machine and future
 research environments.
 
 ### 📸 Screenshot — Phase 6
-![Phase 6 Safe Scanning](phases-lab/phase6-safe-scan.png)                  
+![Phase 6 Safe Scanning]
+
