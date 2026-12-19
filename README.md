@@ -109,3 +109,53 @@ The Nmap Scripting Engine (NSE) was used to run default scripts against specific
   ![Phase 4 & 5 Screenshot]([LINK_GAMBAR_SS_KAMU]https://github.com/pertofolionmap/nmap-cybersecurity-portofolio/blob/main/phases-lab/Cuplikan%20layar%202026-11-22%20210544.png?raw=true
   
 </details>
+                                                                                                                                        ## Phase 6: Safe & Ethical Scanning (Crash-Risk Mitigation)
+
+Based on *Nmap Network Scanning* Chapter 1.4.2 ("Can Port Scanning Crash 
+the Target Computer/Networks?"), I practiced low-impact scanning techniques 
+to minimize crash risk on fragile devices while staying within ethical 
+boundaries. All scans were performed on localhost (127.0.0.1).
+
+### Command 1 — SYN Scan with Polite Timing
+**Command executed:**
+`nmap -sS -T2 -p 135,445 127.0.0.1`
+
+**Result:**
+- Host: `127.0.0.1` (localhost, up, latency 0.00088s)
+- Open ports:
+  - `135/tcp` — msrpc
+  - `445/tcp` — microsoft-ds
+- Scan duration: 1.18 seconds
+
+### Command 2 — Lightweight Service Version Detection
+**Command executed:**
+`nmap -sV --version-light -p 135,445 127.0.0.1`
+
+**Result:**
+- `135/tcp` — msrpc — Microsoft Windows RPC
+- `445/tcp` — microsoft-ds?
+- Service Info OS: Windows
+- CPE: `cpe:/o:microsoft:windows`
+- Scan duration: 7.35 seconds
+
+### Security Analysis — Phase 6
+- `-sS` (SYN scan) is lighter than `-sT` (connect scan), reducing the risk 
+  of overwhelming fragile TCP/IP stacks.
+- `-T2` (polite timing) slows packet sending, following the book's 
+  recommendation to avoid crashing legacy or embedded devices.
+- `-p 135,445` limits the scan scope to specific high-risk SMB/RPC ports 
+  instead of a full 1–65535 range.
+- `--version-light` performs minimal service fingerprinting, avoiding the 
+  heavier probes that can crash poorly written applications.
+- Target `127.0.0.1` ensures all activity stays inside my own lab, with 
+  no unauthorized external scanning.
+
+### Reflection
+This phase taught me that ethical scanning is not only about permission, 
+but also about minimizing impact on the target. Using `-sS`, `-T2`, 
+limited port ranges, and `--version-light` follows the book's mitigation 
+guidelines and keeps the scan safe for both my own machine and future 
+research environments.
+
+### 📸 Screenshot — Phase 6
+![Phase 6 Safe Scanning](phases-lab/phase6-safe-scan.png)                  
