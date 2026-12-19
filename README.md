@@ -158,5 +158,5 @@ guidelines and keeps the scan safe for both my own machine and future
 research environments.
 
 ### 📸 Screenshot — Phase 6
-![Phase 6 Safe Scanning]
+![Phase 6 Safe Scanning]https://github.com/pertofolionmap/nmap-cybersecurity-portofolio/blob/main/phases-lab/Cuplikan%20layar%202026-12-19%20193853.png?raw=true
 
