@@ -160,3 +160,44 @@ research environments.
 ### 📸 Screenshot — Phase 6
 ![Phase 6 Safe Scanning]https://github.com/pertofolionmap/nmap-cybersecurity-portofolio/blob/main/phases-lab/Cuplikan%20layar%202026-12-19%20193853.png?raw=true
 
+### Command 3 — Host Discovery (Minimal Scan)
+**Command executed:**
+`nmap -sn 127.0.0.1`
+
+**Result:**
+Host `127.0.0.1` is up (localhost); scan completed in 0.13 seconds. 
+No port scanning performed — minimal-impact reconnaissance.
+
+### Command 4 — Saving Full Output to File
+**Command executed:**
+`nmap -sS -sV -p 135,445 127.0.0.1 -oN phase6-output.txt`
+
+**Result:**
+- `135/tcp` open — msrpc — Microsoft Windows RPC
+- `445/tcp` open — microsoft-ds?
+- Service Info OS: Windows; CPE: `cpe:/o:microsoft:windows`
+- Scan duration: 6.52 seconds
+- Full output saved to `phase6-output.txt`
+
+### Command 5 — Paginated Output (`| more`)
+**Command executed:**
+`nmap -sS -T2 -p 135,445 127.0.0.1 | more`
+
+**Result:**
+- Host `127.0.0.1` up (latency 0.0010s)
+- `135/tcp` open — msrpc
+- `445/tcp` open — microsoft-ds
+- Scan duration: 0.97 seconds
+- Output displayed page-by-page; full result fit on one screen.
+
+### Command 6 — Copy Output to Clipboard (`| clip`)
+**Command executed:**
+`nmap -sS -T2 -p 135,445 127.0.0.1 | clip`
+
+**Result:**
+Scan output copied to the system clipboard. No terminal output is 
+expected; the result can be pasted into Notepad or documentation 
+with `Ctrl+V`.
+
+### 📸 Screenshot — Phase 6 (Commands 3–6)
+![Phase 6 Commands 3-6]
