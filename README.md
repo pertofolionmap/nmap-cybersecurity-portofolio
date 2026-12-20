@@ -417,3 +417,33 @@ This phase showed that host discovery is not limited to ICMP echo—Nmap can pro
 
 **Screenshot:**
 ![Phase 8 Host Discovery Probes Part 1]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/32aad517303279bf9d81bb67d301d521eb12beea/phases-lab/Cuplikan%20layar%202026-12-20%20180211.png
+
+### Phase 8: Host Discovery Probes — Part 2 (ARP, Verbose Reason, Packet Trace & Combined Probes)
+
+**Commands executed:**
+```powershell
+nmap -sn -PR 127.0.0.1
+nmap -sn -v --reason 127.0.0.1
+nmap -sn --packet-trace 127.0.0.1
+nmap -sn "-PS21,22,23,25,80,113,31339" "-PA80,113,443,10042" "-PU53,161" 127.0.0.1
+```
+
+**Result:**
+- `nmap -sn -PR 127.0.0.1` — host is up; scanned in 0.14 seconds.
+- `nmap -sn -v --reason 127.0.0.1` — host is up, received localhost-response; raw packets sent: 0 (0B), received: 0 (0B); scanned in 0.14 seconds.
+- `nmap -sn --packet-trace 127.0.0.1` — host is up; scanned in 0.14 seconds.
+- `nmap -sn "-PS21,22,23,25,80,113,31339" "-PA80,113,443,10042" "-PU53,161" 127.0.0.1` — host is up; scanned in 0.14 seconds.
+
+**Analysis:**
+- `-PR` performs an ARP scan. On loopback it still reports the host as up; on a local Ethernet LAN, ARP is the default and most reliable discovery method.
+- `-v --reason` adds verbose output and explains why the host is considered up (`received localhost-response`). Raw packets 0/0 confirms that Nmap did not need to send raw packets for loopback discovery.
+- `--packet-trace` shows packet-level details when needed; on loopback the response is immediate.
+- The combined probe command sends TCP SYN probes (`-PS`) to ports 21,22,23,25,80,113,31339, TCP ACK probes (`-PA`) to 80,113,443,10042, and UDP probes (`-PU`) to 53,161—following the strategy of combining diverse probes to maximize host detection.
+- Double quotes around comma-separated arguments are required in PowerShell to prevent the comma from being parsed as a PowerShell separator.
+- All targets are loopback addresses, fully authorized within the local lab.
+
+**Reflection:**
+This phase demonstrated how ARP, verbose reasoning, packet tracing, and combined TCP/UDP probes work together in host discovery. On localhost all probes confirm the host is up, but the real value is understanding how each probe type behaves differently behind firewalls and how combining probes improves detection reliability.
+
+**Screenshot:**
+![Phase 8 Host Discovery Probes Part 2]
