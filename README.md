@@ -326,4 +326,4 @@ Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" |
 These read-only verification steps confirm that the local Windows environment is properly configured for network scanning: Nmap is accessible via PATH, the required packet capture driver is active, and the installed version is identifiable. The empty uninstall registry result also demonstrated that Windows installers do not all register in the same location, reinforcing the importance of checking the official removal method through the operating system's application management interface.
 
 **Screenshot:**
-![Windows Execution, PATH and Driver Check]
+![Windows Execution, PATH and Driver Check]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/2ce707196eae68e65b495f6a6e326fa9c39724b4/phases-lab/Cuplikan%20layar%202026-12-20%20164622.png
