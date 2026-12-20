@@ -352,4 +352,4 @@ nmap -sn 127.0.0.0/30 --exclude 127.0.0.2
 This phase demonstrates how target specification affects scanning scope. A list scan previews the targets safely, CIDR notation defines a compact address block, and `--exclude` protects specific hosts from being touched. These controls are essential for authorized, low-impact reconnaissance.
 
 **Screenshot:**
-![Phase 7 Host Discovery]
+![Phase 7 Host Discovery]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/178cbb2bad4311ed19c32a9f65f18d14a7e7d1b0/phases-lab/Cuplikan%20layar%202026-12-20%20171955.png
