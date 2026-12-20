@@ -201,3 +201,59 @@ with `Ctrl+V`.
 
 ### 📸 Screenshot — Phase 6 (Commands 3–6)
 ![Phase 6 Commands 3-6]https://github.com/pertofolionmap/nmap-cybersecurity-portofolio/blob/main/phases-lab/Cuplikan%20layar%202026-12-19%20202815.png?raw=true
+                                                                                                                                
+  ---
+
+# Theoretical Notes & Ethical Guidelines
+
+## 1. Legal & Ethical Guidelines (Ch. 1.4.1)
+Based on *Nmap Network Scanning* Chapter 1.4.1 ("Is Unauthorized Port Scanning a Crime?"):
+
+- Port scanning is not inherently illegal under US federal law, but may violate ISP Acceptable Use Policies (AUP).
+- Always obtain **written authorization** before scanning networks you do not own.
+- Relevant cases:
+  - **Scott Moulton (1999)** — scanned Cherokee County E911 network; civil case dismissed, criminal charges dropped, but costly legal battle.
+  - **Finland (2004)** — 17-year-old convicted for scanning a bank.
+  - **Israel (2004)** — Avi Mizrahi acquitted for vulnerability scanning Mossad; scanning viewed as public good when non-malicious.
+- Practical suggestions:
+  - Always have a legitimate reason for scanning.
+  - Never scan from work/school ISP; use personal/home connection.
+  - Port scans are rarely prosecuted alone; intent and follow-up actions matter.
+  - Legal test target: `scanme.nmap.org` (Nmap scans only, max ~12 scans/day, no exploits/DoS).
+
+## 2. Crash Risk & Mitigation (Ch. 1.4.2)
+Based on *Nmap Network Scanning* Chapter 1.4.2 ("Can Port Scanning Crash the Target Computer/Networks?"):
+
+- Nmap does not intentionally crash targets; it slows down on dropped packets.
+- Crashes are rare and usually involve unstable legacy devices or buggy TCP/IP stacks.
+- Mitigation:
+  - `-sS` (SYN scan) — handled in kernel space, less likely to crash user-mode apps.
+  - Avoid `-sV` and `-O` on sensitive hosts.
+  - Use `-T2`/`-T1`/`-T0` for fragile devices (slow, last resort).
+  - Limit ports/hosts scanned to reduce state-table exhaustion.
+
+## 3. Nmap Copyright & History (Ch. 1.4.3 & 1.5)
+- Nmap is open source (GPL), but name/logo/documentation are protected.
+- Commercial products bundling Nmap must respect license (Section 15.19 Legal Notices).
+- First released September 1, 1997 by Fyodor (Gordon Lyon) in *Phrack Magazine Issue 51*.
+- December 12, 1998: Nmap 2.00 released with OS detection.
+- Related tools: Nessus, Wireshark, Snort, Netcat, tcpdump, John the Ripper.
+
+  ### Nmap Development Timeline (1999–2008) — Key Milestones
+
+- **1999** — Nmap 2.11BETA1: first graphical interface (NmapFE).
+- **2000** — Nmap 2.50: timing modes (`-T`), SunRPC scanning, Window/ACK scan; Nmap 2.54BETA16: first official Windows build.
+- **2001** — Nmap 2.54BETA26: IP ID idle scan (`-sI`).
+- **2002** — Nmap 3.00: Mac OS X support, XML output, uptime detection; converted to C++, IPv6 support.
+- **2003** — Nmap featured in *The Matrix Reloaded*; service/version detection (`-sV`) introduced (Nmap 3.45).
+- **2004** — Nmap 3.50; SCO banned from redistributing Nmap for GPL violation; Nmap 3.70: rewritten scanning engine (`ultra_scan`).
+- **2005** — Google Summer of Code sponsorship; raw Ethernet frame support, ARP scan (`-PR`), MAC spoofing (Nmap 3.90).
+- **2006** — Nmap 4.00 (runtime interaction, Windows installer); 2nd-gen OS detection (4.20ALPHA1); Nmap Scripting Engine (NSE) released (4.21ALPHA1); SVN repository opened.
+- **2007** — Nmap 4.50 (10th anniversary); Umit GUI renamed to Zenmap; Nmap 4.65: 41 NSE scripts, 1,307 OS fingerprints, 4,706 version signatures.
+- **2008** — Nmap 4.75: Zenmap network topology & scan aggregation.
+
+### Future Direction (as of the book)
+- Focus on stability and usability of Zenmap and NSE.
+- Possible built-in web scanning support (URL-based).
+- Continued secret development of new features (OS detection, version scanning).
+                                                                                                                            
