@@ -382,3 +382,38 @@ This set of commands clarified how Nmap decides whether to perform host discover
 
 **Screenshot:**
 ![Phase 7 Host Discovery Part 2]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/0619c38e0500fa4c9831b053bf4c83e3d70d4c2a/phases-lab/Cuplikan%20layar%202026-12-20%20173620.png
+
+### Phase 8: Host Discovery Probes (UDP, ICMP, IP Protocol & Range Specification)
+
+**Commands executed:**
+```powershell
+nmap -sL -n 127.0.0.1-3
+nmap -sn "-PU53,161" 127.0.0.1
+nmap -sn -PE 127.0.0.1
+nmap -sn -PP 127.0.0.1
+nmap -sn -PM 127.0.0.1
+nmap -sn "-PO1,2,4" 127.0.0.1
+```
+
+**Result:**
+- `nmap -sL -n 127.0.0.1-3` — lists 3 IP addresses (`127.0.0.1`–`127.0.0.3`), 0 hosts up, scanned in 0.01 seconds.
+- `nmap -sn "-PU53,161" 127.0.0.1` — host is up; scanned in 0.15 seconds.
+- `nmap -sn -PE 127.0.0.1` — host is up; scanned in 0.14 seconds.
+- `nmap -sn -PP 127.0.0.1` — host is up; scanned in 0.14 seconds.
+- `nmap -sn -PM 127.0.0.1` — host is up; scanned in 0.13 seconds.
+- `nmap -sn "-PO1,2,4" 127.0.0.1` — host is up; scanned in 0.14 seconds.
+
+**Analysis:**
+- `-sL -n 127.0.0.1-3` uses octet range notation without sending probes; `-n` disables DNS resolution.
+- `-PU53,161` sends UDP probes to ports 53 and 161; the loopback host responded as up.
+- `-PE` sends an ICMP echo request (standard ping) and confirms the host is up.
+- `-PP` (ICMP timestamp) and `-PM` (ICMP address mask) are alternative ICMP probe types that also confirmed the host is up.
+- `-PO1,2,4` sends IP protocol pings (ICMP=1, IGMP=2, IP-in-IP=4) and still detected the host as up.
+- The double quotes around arguments containing commas (`-PU53,161`, `-PO1,2,4`) are required in PowerShell so the comma is not parsed as a PowerShell parameter separator.
+- All targets are loopback addresses, fully authorized within the local lab.
+
+**Reflection:**
+This phase showed that host discovery is not limited to ICMP echo—Nmap can probe via UDP, alternate ICMP types, and raw IP protocols. Each probe type confirms the same loopback host here, but in real networks different probes behave differently depending on firewall rules.
+
+**Screenshot:**
+![Phase 8 Host Discovery Probes Part 1]
