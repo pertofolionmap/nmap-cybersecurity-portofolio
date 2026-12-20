@@ -416,4 +416,4 @@ nmap -sn "-PO1,2,4" 127.0.0.1
 This phase showed that host discovery is not limited to ICMP echo—Nmap can probe via UDP, alternate ICMP types, and raw IP protocols. Each probe type confirms the same loopback host here, but in real networks different probes behave differently depending on firewall rules.
 
 **Screenshot:**
-![Phase 8 Host Discovery Probes Part 1]
+![Phase 8 Host Discovery Probes Part 1]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/32aad517303279bf9d81bb67d301d521eb12beea/phases-lab/Cuplikan%20layar%202026-12-20%20180211.png
