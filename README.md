@@ -299,3 +299,31 @@ Reviewing the help output helped me map each option I used in previous phases to
 
 **Screenshot 4 — Misc & Examples**
 ![Chapter 2 Help 4]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/d7c6f5f259bfdbe48ed29831737f94110245b0d5/phases-lab/Cuplikan%20layar%202026-12-20%20154953.png
+
+### Windows Execution, PATH, Packet Driver & Removal Check
+
+**Commands executed:**
+```powershell
+$env:Path -split ";" | Select-String "Nmap"
+Get-Service npcap,npf -ErrorAction SilentlyContinue | Select-Object Name,Status
+nmap -V
+Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" | ? {$_.DisplayName -like "*Nmap*"} | Select DisplayName,DisplayVersion,UninstallString
+```
+
+**Result:**
+- **PATH check:** `C:\Program Files (x86)\Nmap` is listed in the Windows PATH.
+- **Packet driver:** `npcap` service status is `Running`.
+- **Version:** `Nmap version 7.993 ( https://nmap.org )`, Platform: `i686-pc-windows-windows`, compiled with libpcap, OpenSSL, libssh2, libz, libpcre, Npcap, libdnet, IPv6.
+- **Uninstall entry:** No output returned from the registry query.
+
+**Analysis:**
+- Nmap is registered in the Windows PATH, allowing the `nmap` command to be executed from any working directory without manually navigating to the installation folder.
+- The `npcap` service is installed and running, confirming that the packet capture driver required for Nmap's scanning capabilities is available on the system.
+- The installed version is Nmap 7.993, built with libpcap, OpenSSL, libssh2, libz, libpcre, Npcap, libdnet, and IPv6 support. Knowing the exact version and build libraries is important for reproducibility and for matching documentation or source packages during maintenance.
+- The registry uninstall query returned no output. This is not an error; the installer may register the uninstall entry under a different registry path (such as `WOW6432Node`) or use an MSI-based registration. On Windows, removal remains available through Control Panel → Add or Remove Programs.
+
+**Reflection:**
+These read-only verification steps confirm that the local Windows environment is properly configured for network scanning: Nmap is accessible via PATH, the required packet capture driver is active, and the installed version is identifiable. The empty uninstall registry result also demonstrated that Windows installers do not all register in the same location, reinforcing the importance of checking the official removal method through the operating system's application management interface.
+
+**Screenshot:**
+![Windows Execution, PATH and Driver Check]
