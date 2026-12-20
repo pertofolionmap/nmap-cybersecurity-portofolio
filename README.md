@@ -446,4 +446,4 @@ nmap -sn "-PS21,22,23,25,80,113,31339" "-PA80,113,443,10042" "-PU53,161" 127.0.0
 This phase demonstrated how ARP, verbose reasoning, packet tracing, and combined TCP/UDP probes work together in host discovery. On localhost all probes confirm the host is up, but the real value is understanding how each probe type behaves differently behind firewalls and how combining probes improves detection reliability.
 
 **Screenshot:**
-![Phase 8 Host Discovery Probes Part 2]
+![Phase 8 Host Discovery Probes Part 2]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/2acace62114034217a17f2df246cadbb0551450e/phases-lab/Cuplikan%20layar%202026-12-20%20181921.png
