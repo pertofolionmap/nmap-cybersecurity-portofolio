@@ -298,4 +298,4 @@ Reviewing the help output helped me map each option I used in previous phases to
 ![Chapter 2 Help 3]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/95d90cc516a7d694f2b2545dae70f3fa1f5b6a5e/phases-lab/Cuplikan%20layar%202026-12-20%20154825.png
 
 **Screenshot 4 — Misc & Examples**
-![Chapter 2 Help 4]
+![Chapter 2 Help 4]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/d7c6f5f259bfdbe48ed29831737f94110245b0d5/phases-lab/Cuplikan%20layar%202026-12-20%20154953.png
