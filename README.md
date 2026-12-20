@@ -353,3 +353,32 @@ This phase demonstrates how target specification affects scanning scope. A list 
 
 **Screenshot:**
 ![Phase 7 Host Discovery]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/178cbb2bad4311ed19c32a9f65f18d14a7e7d1b0/phases-lab/Cuplikan%20layar%202026-12-20%20171955.png
+
+### Phase 7: Host Discovery Controls & Scan Behaviour Comparison
+
+**Commands executed:**
+```powershell
+"127.0.0.1`n127.0.0.2" | Out-File -Encoding ascii targets.txt; nmap -sn -iL targets.txt
+nmap -Pn -p 135,445 127.0.0.1
+nmap -sn 127.0.0.1
+nmap -p 135,445 127.0.0.1
+```
+
+**Result:**
+- `targets.txt` created with `127.0.0.1` and `127.0.0.2`; `nmap -sn -iL targets.txt` — 2 IP addresses (2 hosts up) in 0.69 seconds: `127.0.0.1` (localhost) and `127.0.0.2`.
+- `nmap -Pn -p 135,445 127.0.0.1` — host is up (0.0010s latency); `135/tcp` open (msrpc), `445/tcp` open (microsoft-ds); 1 host up scanned in 0.21 seconds.
+- `nmap -sn 127.0.0.1` — host is up; 1 host up scanned in 0.14 seconds (host discovery only, no port scan).
+- `nmap -p 135,445 127.0.0.1` — host is up (0.00088s latency); `135/tcp` open (msrpc), `445/tcp` open (microsoft-ds); 1 host up scanned in 0.20 seconds.
+
+**Analysis:**
+- `-iL` reads targets from a file. The file was generated with `Out-File`, and `nmap -sn -iL targets.txt` confirmed both loopback hosts are up.
+- `-Pn` skips host discovery and immediately scans the specified ports; the target responded as up because it is localhost.
+- `-sn` performs host discovery only—no port scanning—confirming the target is up in 0.14 seconds.
+- Running `-p` without `-sn`/`-Pn` still performs host discovery first, then scans only the specified ports.
+- All targets are loopback addresses, fully authorized within the local lab environment.
+
+**Reflection:**
+This set of commands clarified how Nmap decides whether to perform host discovery before scanning. It also showed the importance of verifying file paths for `-iL` and how port selection (`-p`) interacts with host discovery options.
+
+**Screenshot:**
+![Phase 7 Host Discovery Part 2]
