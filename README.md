@@ -327,3 +327,29 @@ These read-only verification steps confirm that the local Windows environment is
 
 **Screenshot:**
 ![Windows Execution, PATH and Driver Check]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/2ce707196eae68e65b495f6a6e326fa9c39724b4/phases-lab/Cuplikan%20layar%202026-12-20%20164622.png
+
+### Phase 7: Host Discovery & Target Specification
+
+**Commands executed:**
+```powershell
+nmap -sL -n 127.0.0.0/30
+nmap -sn 127.0.0.0/30
+nmap -sn 127.0.0.0/30 --exclude 127.0.0.2
+```
+
+**Result:**
+- `nmap -sL -n 127.0.0.0/30` — lists 4 IP addresses (`127.0.0.0`–`127.0.0.3`), reports 4 IP addresses (0 hosts up), scanned in 0.01 seconds.
+- `nmap -sn 127.0.0.0/30` — reports all 4 loopback hosts are up (`127.0.0.0`, `127.0.0.1`, `127.0.0.2`, `127.0.0.3`), scanned in 0.66 seconds.
+- `nmap -sn 127.0.0.0/30 --exclude 127.0.0.2` — reports 3 hosts up (excluding `127.0.0.2`), scanned in 0.64 seconds.
+
+**Analysis:**
+- List scan (`-sL`) enumerates targets without sending any probes, confirming the `/30` block contains four addresses. `-n` disables reverse DNS resolution for clean, fast output.
+- Host discovery (`-sn`) performs ping scan only—no port scanning—and shows that all loopback addresses respond as up.
+- `--exclude 127.0.0.2` successfully skips the specified host, reducing the discovered set from 4 to 3 hosts.
+- All targets are loopback addresses (`127.0.0.0/30`), fully authorized within the local lab environment.
+
+**Reflection:**
+This phase demonstrates how target specification affects scanning scope. A list scan previews the targets safely, CIDR notation defines a compact address block, and `--exclude` protects specific hosts from being touched. These controls are essential for authorized, low-impact reconnaissance.
+
+**Screenshot:**
+![Phase 7 Host Discovery]
