@@ -257,3 +257,45 @@ Based on *Nmap Network Scanning* Chapter 1.4.2 ("Can Port Scanning Crash the Tar
 - Possible built-in web scanning support (URL-based).
 - Continued secret development of new features (OS detection, version scanning).
                                                                                                                             
+### Command 1 — Locating Nmap Executable
+**Command executed:**
+`where.exe nmap`
+
+**Result:**
+`C:\Program Files (x86)\Nmap\nmap.exe`
+
+**Analysis:**
+Confirms Nmap is registered in the Windows PATH and can be executed from any working directory.
+
+### Command 2 — Reviewing CLI Options (`nmap --help`)
+
+**Command executed:**
+`nmap --help`
+
+**Result:**
+Displays the full command-line help page for Nmap 7.99, organized by option categories.
+
+The output is divided into four screenshots:
+
+- **Screenshot 1** — Target Specification, Host Discovery, Scan Techniques: covers target input formats (hostnames, IPs, CIDR, ranges, `-iL`), host discovery (`-sn`, `-Pn`, `-PS/PA/PU/PY`, `-PE/PP/PM`, `-PO`, `--traceroute`), and scan techniques (`-sS`, `-sT`, `-sA`, `-sW`, `-sM`, `-sU`, `-sN`, `-sF`, `-sX`, `-sI`, `-sY`, `-sZ`, `-sO`, `-b`).
+- **Screenshot 2** — Port Specification, Service Detection, Script Scan, OS Detection, Timing: covers port selection (`-p`, `-F`, `--top-ports`, `--port-ratio`), service/version detection (`-sV`, `--version-light`, `--version-all`), NSE script scan (`-sC`, `--script`), OS detection (`-O`, `--osscan-limit`, `--osscan-guess`), and timing/performance (`-T0-5`, `--min-hostgroup`, `--max-parallelism`).
+- **Screenshot 3** — Timing/Performance, Firewall/IDS Evasion, Output: covers timing fine-tuning (`--min-rtt-timeout`, `--max-retries`, `--scan-delay`, `--min-rate`, `--max-rate`), firewall/IDS evasion (`-f`, `-D`, `-S`, `-e`, `-g`, `--proxies`, `--data`, `--ttl`, `--spoof-mac`, `--badsum`), and output formats (`-oN`, `-oX`, `-oS`, `-oG`, `-oA`, `-v`, `-d`, `--reason`, `--open`, `--packet-trace`, `--iflist`, `--append-output`, `--resume`, `--stylesheet`).
+- **Screenshot 4** — Misc & Examples: covers miscellaneous options (`-6`, `-A`, `--datadir`, `--send-eth/--send-ip`, `--privileged`, `--unprivileged`, `-V`, `-h`) and example invocations (`nmap -v -A scanme.nmap.org`, `nmap -v -sn 192.168.0.0/16 10.0.0.0/8`, `nmap -v -iR 10000 -Pn -p 80`).
+
+**Analysis:**
+This confirms Nmap's command-line nature (Ch. 2.1.2). The help page shows that Nmap options are grouped by function—target specification, host discovery, scan techniques, port specification, service/version detection, script scanning, OS detection, timing, evasion, and output. Understanding these categories is essential before moving to Chapter 3 (host discovery and port scanning), and confirms that my earlier Phase 4–6 commands (`-O`, `-sC`, `-sS`, `-T2`, `-sn`, `-oN`) match the official option groups.
+
+**Reflection:**
+Reviewing the help output helped me map each option I used in previous phases to its category. It also reinforced why CLI is preferred for reproducible and scriptable scanning.
+
+**Screenshots:**
+
+**Screenshot 1 — Target Specification, Host Discovery, Scan Techniques**
+![Chapter 2 Help 1]                                                                                                                               
+**Screenshot 2 — Port Specification, Service Detection, Script Scan, OS Detection, Timing**
+![Chapter 2 Help 2]                                                                                                                                
+**Screenshot 3 — Timing/Performance, Firewall/IDS Evasion, Output**
+![Chapter 2 Help 3]
+
+**Screenshot 4 — Misc & Examples**
+![Chapter 2 Help 4]
