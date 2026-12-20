@@ -295,7 +295,7 @@ Reviewing the help output helped me map each option I used in previous phases to
 **Screenshot 2 — Port Specification, Service Detection, Script Scan, OS Detection, Timing**
 ![Chapter 2 Help 2] https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/3f3d1a458ff569cb28a4c85281ae32723eb0d98a/phases-lab/Cuplikan%20layar%202026-12-20%20154733.png                                                                                                                              
 **Screenshot 3 — Timing/Performance, Firewall/IDS Evasion, Output**
-![Chapter 2 Help 3]
+![Chapter 2 Help 3]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/95d90cc516a7d694f2b2545dae70f3fa1f5b6a5e/phases-lab/Cuplikan%20layar%202026-12-20%20154825.png
 
 **Screenshot 4 — Misc & Examples**
 ![Chapter 2 Help 4]
