@@ -381,4 +381,4 @@ nmap -p 135,445 127.0.0.1
 This set of commands clarified how Nmap decides whether to perform host discovery before scanning. It also showed the importance of verifying file paths for `-iL` and how port selection (`-p`) interacts with host discovery options.
 
 **Screenshot:**
-![Phase 7 Host Discovery Part 2]
+![Phase 7 Host Discovery Part 2]https://raw.githubusercontent.com/pertofolionmap/nmap-cybersecurity-portofolio/0619c38e0500fa4c9831b053bf4c83e3d70d4c2a/phases-lab/Cuplikan%20layar%202026-12-20%20173620.png
